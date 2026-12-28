@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MP04: Bhopal Auto Wala</title>
+<meta name="claude:search" content="A playable 3D auto-rickshaw driving and life-sim game set in a stylised Bhopal. Pick up waving passengers, haggle fares, buy CNG and explore the lakes, old-city galis and hills with a day-night cycle and monsoon weather. Also a taxi driving simulator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud">
+  <div id="watch" class="panel">
+    <canvas id="dial" width="120" height="120"></canvas>
+    <div><div id="t24">06:30</div><div id="t12"></div><div id="tday"></div></div>
+  </div>
+  <div id="place" class="panel">
+    <b id="area"></b>
+    <span id="road"></span>
+    <span id="weather"></span>
+  </div>
+  <div id="fare" class="panel">
+    <div class="row"><span id="mode-label"></span><b id="cash"></b></div>
+    <div id="meter"></div>
+    <div id="dest"></div>
+    <div id="rep"></div>
+  </div>
+  <button id="b-menu" aria-label="Menu">☰</button>
+  <div id="toolbar">
+    <button data-action="mode">🔁 Mode</button>
+    <button data-action="weather">⛅ Weather</button>
+    <button data-action="hour">+1 hr</button>
+    <button data-action="clock" id="b-clock">⏱ 1×</button>
+    <button data-action="camera">🎥 C</button>
+    <button data-action="map">🗺 M</button>
+    <button data-action="journal">📖 J</button>
+    <button data-action="shop">🎨 G</button>
+    <button data-action="radio">📻 B</button>
+    <button data-action="lights">💡 L</button>
+    <button data-action="mute" id="b-mute">🔊</button>
+    <button data-action="voice" id="b-voice">🗣 Voice</button>
+    <button data-action="ambience" id="b-amb">🎐 Amb</button>
+    <button data-action="reset">🛠 R</button>
+    <button id="b-touch">👆</button>
+    <button id="b-pause">⏸</button>
+  </div>
+  <canvas id="mini" width="180" height="180"></canvas>
+  <div id="dash" class="panel">
+    <div class="ind" id="ind-l">⬅</div>
+    <div class="spd"><b id="speed">0</b><small>km/h · <span id="gear">N</span></small></div>
+    <div class="bars">
+      <label>CNG</label><div class="bar"><i id="fuel"></i></div>
+      <label>Auto</label><div class="bar"><i id="cond"></i></div>
+    </div>
+    <div class="ind" id="ind-r">➡</div>
+  </div>
+  <div id="signal" hidden></div>
+  <div id="prompt" hidden></div>
+  <div id="subtitle"></div>
+  <div id="toast"></div>
+  <div id="discover"></div>
+  <div id="touchpad">
+    <div class="pad left">
+      <button data-hold="left">◀</button><button data-hold="right">▶</button>
+    </div>
+    <div class="pad right">
+      <button data-action="horn">📯</button><button data-action="act" id="btn-act">E</button>
+      <button data-hold="up">▲</button><button data-hold="down">▼</button><button data-hold="brake">STOP</button>
+    </div>
+    <div class="pad ind-pad"><button data-action="indL">⬅</button><button data-action="indR">➡</button></div>
+  </div>
+</div>
+
+<div id="dialog" class="panel" hidden>
+  <b id="dlg-title"></b>
+  <span id="dlg-sub"></span>
+  <div id="dlg-choices"></div>
+</div>
+
+<div id="journal" class="panel" hidden>
+  <div id="j-body"></div>
+  <button data-action="journal">Close (J)</button>
+</div>
+
+<div id="shop" class="panel" hidden>
+  <h2>पप्पू ऑटो गैरेज</h2>
+  <div id="s-body"></div>
+  <button data-action="shop">Close (G)</button>
+</div>
+
+<div id="lights" class="panel" hidden>
+  <h3>Lighting and camera</h3>
+  <div id="l-body"></div>
+  <label>Quality <select id="l-quality"><option value="high">High</option><option value="auto">Auto</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+  <h3>Your own voice clips (see dubbing-script.md)</h3>
+  <input id="l-voice" type="file" multiple accept="audio/*">
+  <h3>Your own 3D model (.glb / .gltf)</h3>
+  <label>Use as <select id="l-as"><option value="auto">My auto</option><option value="prop">A prop in front of me</option></select></label>
+  <input id="l-file" type="file" multiple accept=".glb,.gltf,.bin,image/*">
+  <div class="row"><button id="l-restore">Built-in auto</button><button id="l-reset">Reset sliders</button><button data-action="lights">Close (L)</button></div>
+</div>
+
+<div id="mapwrap" hidden>
+  <canvas id="bigmap" width="800" height="770"></canvas>
+  <button data-action="map">Close map (M)</button>
+</div>
+
+<div id="pause" class="overlay" hidden><div class="card"><h2>Chai break ☕</h2><p>Game paused.</p><button id="b-resume" class="big">Resume</button></div></div>
+
+<div id="title" class="overlay">
+  <div class="card">
+    <div class="plate">MP04 · RA 2526</div>
+    <h1>Bhopal Auto Wala</h1>
+    <p class="hi">झीलों के शहर में एक दिन</p>
+    <div id="loading">Building the city…</div>
+    <div id="menu" hidden>
+      <button id="start-shift" class="big">🛺 Shift / Fare Mode</button>
+      <button id="start-roam" class="big alt">🌇 Free Roam / Sightseeing</button>
+    </div>
+    <div class="keys">
+      <span><kbd>W A S D</kbd> / arrows drive</span><span><kbd>Space</kbd> brake</span><span><kbd>E</kbd>/<kbd>F</kbd> pick up, drop, pump</span>
+      <span><kbd>1-4</kbd> haggle</span><span><kbd>H</kbd> horn</span><span><kbd>Z</kbd><kbd>X</kbd> indicators</span><span><kbd>C</kbd> camera</span>
+      <span><kbd>M</kbd> map</span><span><kbd>J</kbd> journal</span><span><kbd>G</kbd> garage</span><span><kbd>B</kbd> radio</span><span><kbd>L</kbd> lighting</span><span><kbd>T</kbd> weather</span><span><kbd>N</kbd> mute</span><span><kbd>R</kbd> tow</span>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

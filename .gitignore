@@ -1,0 +1,5 @@
+node_modules/
+dist/
+bhopal-auto-wala/
+.vercel/
+.claude/
