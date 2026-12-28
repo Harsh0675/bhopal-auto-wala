@@ -3,3 +3,7 @@ dist/
 bhopal-auto-wala/
 .vercel/
 .claude/
+public/
+
+.vercel
+.env*

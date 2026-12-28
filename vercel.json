@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node build.mjs && mkdir -p public && cp dist/mp04-bhopal-auto-wala.html public/index.html",
+  "outputDirectory": "public"
+}
