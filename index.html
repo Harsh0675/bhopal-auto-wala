@@ -32,24 +32,26 @@
     <div id="dest"></div>
     <div id="rep"></div>
   </div>
-  <button id="b-menu" aria-label="Menu">☰</button>
   <div id="toolbar">
-    <button data-action="mode">🔁 Mode</button>
-    <button data-action="weather">⛅ Weather</button>
-    <button data-action="hour">+1 hr</button>
-    <button data-action="clock" id="b-clock">⏱ 1×</button>
-    <button data-action="camera">🎥 C</button>
-    <button data-action="map">🗺 M</button>
-    <button data-action="journal">📖 J</button>
-    <button data-action="shop">🎨 G</button>
-    <button data-action="radio">📻 B</button>
-    <button data-action="lights">💡 L</button>
-    <button data-action="mute" id="b-mute">🔊</button>
-    <button data-action="voice" id="b-voice">🗣 Voice</button>
-    <button data-action="ambience" id="b-amb">🎐 Amb</button>
-    <button data-action="reset">🛠 R</button>
-    <button id="b-touch">👆</button>
-    <button id="b-pause">⏸</button>
+    <div id="more">
+      <button data-action="mode">🔁 Mode</button>
+      <button data-action="journal">📖 Journal</button>
+      <button data-action="shop">🎨 Garage</button>
+      <button data-action="radio">📻 Radio</button>
+      <button data-action="weather">⛅ Weather</button>
+      <button data-action="hour">+1 hr</button>
+      <button data-action="clock" id="b-clock">⏱ 1×</button>
+      <button data-action="lights">💡 Graphics</button>
+      <button data-action="mute" id="b-mute">🔊</button>
+      <button data-action="voice" id="b-voice">🗣 Voice</button>
+      <button data-action="ambience" id="b-amb">🎐 Amb</button>
+      <button id="b-touch">👆 Touch</button>
+    </div>
+    <button data-action="map" aria-label="Map">🗺<span> Map</span></button>
+    <button data-action="camera" aria-label="Camera">🎥<span> View</span></button>
+    <button data-action="reset" aria-label="Tow back to the road">🛠<span> Tow</span></button>
+    <button id="b-pause" aria-label="Pause">⏸</button>
+    <button id="b-menu" aria-label="More buttons">☰<span> More</span></button>
   </div>
   <canvas id="mini" width="180" height="180"></canvas>
   <div id="dash" class="panel">
@@ -74,7 +76,7 @@
       <button data-action="horn">📯</button><button data-action="act" id="btn-act">E</button>
       <button data-hold="up">▲</button><button data-hold="down">▼</button><button data-hold="brake">STOP</button>
     </div>
-    <div class="pad ind-pad"><button data-action="indL">⬅</button><button data-action="indR">➡</button><button id="b-tilt" aria-label="Tilt steering" aria-pressed="false">📱</button><button id="b-centre" aria-label="Set straight ahead">⟲</button></div>
+    <div class="pad ind-pad"><button id="b-tilt" aria-label="Tilt steering" aria-pressed="false">📱</button><button id="b-centre" aria-label="Set straight ahead">⟲</button></div>
   </div>
 </div>
 
@@ -126,7 +128,7 @@
     </div>
     <div class="keys">
       <span><kbd>W A S D</kbd> / arrows drive</span><span><kbd>Space</kbd> brake</span><span><kbd>E</kbd>/<kbd>F</kbd> pick up, drop, pump</span>
-      <span><kbd>1-4</kbd> haggle</span><span><kbd>H</kbd> horn</span><span><kbd>Z</kbd><kbd>X</kbd> indicators</span><span><kbd>C</kbd> camera</span>
+      <span><kbd>1</kbd>/<kbd>2</kbd> accept or decline</span><span><kbd>H</kbd> horn</span><span><kbd>Z</kbd><kbd>X</kbd> indicators</span><span><kbd>C</kbd> camera</span>
       <span><kbd>M</kbd> map</span><span><kbd>J</kbd> journal</span><span><kbd>G</kbd> garage</span><span><kbd>B</kbd> radio</span><span><kbd>L</kbd> lighting</span><span><kbd>T</kbd> weather</span><span><kbd>N</kbd> mute</span><span><kbd>R</kbd> tow</span>
     </div>
   </div>

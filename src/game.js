@@ -206,7 +206,7 @@ export function createGame({ scene, player, audio, hud, world, sky, road }) {
     hud.dialog({
       title: `${w.name} → ${w.dest.name}`,
       sub: `About ${(length / 250).toFixed(1)} km · meter ₹${fare}${s.why ? ` (${s.why})` : ''}`,
-      choices: [`Meter se — ₹${fare}`, `Thoda extra — ₹${Math.round(fare * 1.35)}`, `Chhoot — ₹${Math.round(fare * 0.8)} (+izzat)`, 'Nahi ja sakte'],
+      choices: [`Chaliye — ₹${fare}`, 'Nahi ja sakte'],
     });
   }
 
@@ -225,32 +225,19 @@ export function createGame({ scene, player, audio, hud, world, sky, road }) {
       startRide(w, fare, length, path, { story: w.story, chapter: w.chapter });
       return;
     }
-    if (i === 3) {
+    if (i > 1) return;
+    if (i === 1) {
       offer = null;
       w.ttl = Math.min(w.ttl, 8);
       w.refused = true;
       hud.dialog(null);
       return;
     }
-    let price = fare;
-    if (i === 1) {
-      price = Math.round(fare * 1.35);
-      const chance = clamp(0.3 + state.rep[hoodAt(w.x, w.z)] / 200 + (sky.state.weather === 'rain' ? 0.25 : 0) + (state.hour >= 22 || state.hour < 5 ? 0.15 : 0), 0, 0.9);
-      if (rng() > chance) {
-        line('no', w.who, w.name);
-        offer = null;
-        w.ttl = 4;
-        w.refused = true;
-        hud.dialog(null);
-        return;
-      }
-    }
-    if (i === 2) price = Math.round(fare * 0.8);
     hud.dialog(null);
     offer = null;
-    line(i === 0 ? 'greet' : 'ok', i === 0 ? 'driver' : w.who, i === 0 ? '' : w.name);
+    line('greet', 'driver', '');
     remove(w);
-    startRide(w, price, length, path, { discount: i === 2, extra: i === 1 });
+    startRide(w, fare, length, path, {});
   }
 
   let rider = null;

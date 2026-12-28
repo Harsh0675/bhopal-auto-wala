@@ -13,7 +13,7 @@ Three.js via an import map, all art drawn in code, all sound synthesised with We
 
 ## Controls
 
-W A S D / arrows drive · Space brake · E or F pick up, drop, pump, repair · 1-4 answer a fare ·
+W A S D / arrows drive · Space brake · E or F pick up, drop, pump, repair · 1 / 2 accept or decline a fare ·
 H horn · Z / X indicators · C camera · M map · J journal · G garage · B radio · L lighting panel · T weather · N mute · R tow to road · Esc pause.
 Touch controls appear on touch screens (or the Touch button). On a phone, tap 📱 to steer by tilting it like a wheel; ▲, ▼ and STOP stay manual, and ⟲ sets straight ahead.
 
@@ -33,6 +33,6 @@ Touch controls appear on touch screens (or the Touch button). On a phone, tap �
 | `src/traffic.js` | Signals, overtaking, cows, rush-hour jam |
 | `src/life.js`, `src/models.js` | People, pushcarts, low-poly models |
 | `src/auto.js` | Driving physics and cameras |
-| `src/game.js` | Fares, haggling, money, fuel, reputation |
+| `src/game.js` | Fares, money, fuel, reputation |
 | `src/audio.js` | Engine, horn, ambience, voice lines |
 | `src/hud.js`, `src/main.js` | Watch, maps, input, main loop |

@@ -67,7 +67,9 @@ h1 { font-size: clamp(28px, 6vw, 46px); line-height: 1.1; margin-top: 10px; colo
 .keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 14px; margin-top: 16px; font-size: 12px; opacity: .85; }
 kbd { background: rgba(255,255,255,.14); border-radius: 4px; padding: 0 5px; font-family: Consolas, monospace; margin-right: 3px; }
 
-#b-menu { display: none; }
+#more { display: none; }
+.menu-open #more { display: contents; }
+.menu-open #place { visibility: hidden; } /* the open menu takes that space */
 #touchpad { display: none; }
 .touch #touchpad { display: block; }
 .pad { position: fixed; display: flex; gap: 8px; touch-action: none; }
@@ -108,18 +110,15 @@ kbd { background: rgba(255,255,255,.14); border-radius: 4px; padding: 0 5px; fon
   #cash { font-size: 17px; }
   #dest, #rep { font-size: 10px; }
   #place { top: 100px; max-width: 46vw; }
-  #b-menu { display: block; position: fixed; right: 10px; top: 112px; font-size: 18px; }
-  #toolbar { display: none; left: 8px; right: 8px; top: 156px; justify-content: flex-end; }
-  .menu-open #toolbar { display: flex; }
+  #toolbar { left: 8px; right: 8px; top: 112px; justify-content: flex-end; }
+  #toolbar > button span { display: none; }
   #toast { top: 170px; width: 90vw; }
   #discover { top: 215px; }
 }
 
 /* phones held sideways (the usual way to tilt): keep the road in view */
 @media (max-height: 500px) and (orientation: landscape) {
-  .touch #b-menu { display: block; position: fixed; right: 10px; top: 96px; font-size: 18px; }
-  .touch #toolbar { display: none; left: 30%; right: 8px; top: 140px; }
-  .touch.menu-open #toolbar { display: flex; }
+  .touch #toolbar { left: 30%; right: 8px; top: 96px; }
   .touch #dash { left: 50%; right: auto; transform: translateX(-50%); bottom: 10px; }
 }
 
