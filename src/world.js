@@ -31,6 +31,25 @@ export class Colliders {
   box(x, z, hw, hd, ry) {
     this.insert({ x, z, hw, hd, c: Math.cos(ry), s: Math.sin(ry) }, Math.hypot(hw, hd));
   }
+  /** Is this spot inside (or within r of) something big enough to hide the view? Poles and stalls don't count. */
+  blocked(x, z, r) {
+    for (let i = Math.floor((x - r) / CELL); i <= Math.floor((x + r) / CELL); i++) {
+      for (let j = Math.floor((z - r) / CELL); j <= Math.floor((z + r) / CELL); j++) {
+        for (const o of this.grid.get(i * 1000 + j) || []) {
+          const dx = x - o.x;
+          const dz = z - o.z;
+          if (o.r !== undefined) {
+            if (o.r >= 1.5 && Math.hypot(dx, dz) < r + o.r) return true;
+          } else if (o.hw * o.hd >= 4) {
+            const ox = Math.max(0, Math.abs(dx * o.c - dz * o.s) - o.hw);
+            const oz = Math.max(0, Math.abs(dx * o.s + dz * o.c) - o.hd);
+            if (Math.hypot(ox, oz) < r) return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
   /** Push vector that moves a circle out of everything it overlaps, or null. */
   resolve(x, z, r) {
     let px = 0;

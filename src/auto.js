@@ -194,6 +194,49 @@ export function createPlayer(scene, world) {
     return { wiped };
   }
 
+  /** How far along the line from the auto to (x, z) stays clear of buildings, 0..1. */
+  function reach(x, z) {
+    let k = 0;
+    while (k < 1) {
+      const next = Math.min(1, k + 0.05);
+      if (world.colliders.blocked(lerp(s.x, x, next), lerp(s.z, z, next), 1.2)) break;
+      k = next;
+    }
+    return k;
+  }
+
+  /** Slide a camera position toward the auto until nothing solid is in between. */
+  function pullIn(p) {
+    const k = reach(p.x, p.z);
+    p.x = lerp(s.x, p.x, k);
+    p.z = lerp(s.z, p.z, k);
+    return k;
+  }
+
+  /** If the usual spot is walled off, swing round the auto to an open side. Returns the angle used. */
+  let swung = 0;
+  function swingClear(p) {
+    const dx = p.x - s.x;
+    const dz = p.z - s.z;
+    let best = null;
+    // stay on the chosen side until the usual spot is properly open again
+    for (const a of [swung, 0, 0.6, -0.6, 1.2, -1.2, 1.8, -1.8, 2.4, -2.4, Math.PI]) {
+      const x = s.x + dx * Math.cos(a) + dz * Math.sin(a);
+      const z = s.z + dz * Math.cos(a) - dx * Math.sin(a);
+      const k = reach(x, z);
+      if (!best || k > best.k) best = { a, x, z, k };
+      if (k >= 0.75 && (a !== 0 || !swung)) break;
+      if (a === 0 && k >= 0.95) {
+        best = { a, x, z, k };
+        break;
+      }
+    }
+    p.x = best.x;
+    p.z = best.z;
+    swung = best.a;
+    return Math.abs(best.a);
+  }
+
   function updateCamera(camera, dt) {
     const fx = Math.sin(s.heading);
     const fz = Math.cos(s.heading);
@@ -216,19 +259,14 @@ export function createPlayer(scene, world) {
       look.set(s.x + fx * 2, y + 1.2, s.z + fz * 2);
     }
     // keep the chase camera out of walls in the galis
-    if (mode === 0 || mode === 3) {
-      for (let k = 1; k > 0.25; k -= 0.12) {
-        const tx = lerp(s.x, pos.x, k);
-        const tz = lerp(s.z, pos.z, k);
-        if (!world.colliders.resolve(tx, tz, 0.4)) {
-          if (k < 1) {
-            pos.x = tx;
-            pos.z = tz;
-            pos.y += (1 - k) * 2.5;
-          }
-          break;
-        }
-      }
+    const chase = mode === 0 || mode === 3;
+    if (chase) {
+      const turned = swingClear(pos);
+      const k = pullIn(pos);
+      pos.y += (1 - k) * 2.5;
+      // from the side or up close, aim at the auto so it stays in the picture
+      const aim = Math.min(1, Math.max(turned, 1 - k));
+      look.set(lerp(look.x, s.x, aim), look.y, lerp(look.z, s.z, aim));
     }
     if (!camReady || mode === 1) {
       camPos.copy(pos);
@@ -238,6 +276,8 @@ export function createPlayer(scene, world) {
       camPos.lerp(pos, 1 - Math.exp(-dt * 6));
       camLook.lerp(look, 1 - Math.exp(-dt * 10));
     }
+    // the smoothed position trails behind, so it has to be checked as well
+    if (chase) pullIn(camPos);
     camera.position.copy(camPos);
     camera.position.y += s.jolt * Math.sin(performance.now() / 25) * 0.06;
     camera.lookAt(camLook);
