@@ -15,7 +15,7 @@ Three.js via an import map, all art drawn in code, all sound synthesised with We
 
 W A S D / arrows drive · Space brake · E or F pick up, drop, pump, repair · 1-4 answer a fare ·
 H horn · Z / X indicators · C camera · M map · J journal · G garage · B radio · L lighting panel · T weather · N mute · R tow to road · Esc pause.
-Touch controls appear on touch screens (or the Touch button).
+Touch controls appear on touch screens (or the Touch button). On a phone, tap 📱 to steer by tilting it like a wheel; ▲, ▼ and STOP stay manual, and ⟲ sets straight ahead.
 
 ## Layout
 

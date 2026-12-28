@@ -11,6 +11,7 @@ import { createHud } from './hud.js';
 import { createGame } from './game.js';
 import { createPost } from './post.js';
 import { createStudio } from './studio.js';
+import { createTilt } from './tilt.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -207,7 +208,28 @@ for (const btn of document.querySelectorAll('[data-hold]')) {
 }
 if (matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
 $('b-menu').onclick = () => document.body.classList.toggle('menu-open');
-$('b-touch').onclick = () => document.body.classList.toggle('touch');
+$('b-touch').onclick = () => {
+  if (!document.body.classList.toggle('touch')) tilt.disable();
+};
+
+const tilt = createTilt({
+  toast: (text) => hud.toast(text),
+  changed: (on) => {
+    document.body.classList.toggle('tilting', on);
+    $('b-tilt').setAttribute('aria-pressed', String(on));
+  },
+});
+$('b-tilt').onclick = async () => {
+  $('b-tilt').blur();
+  if (tilt.on) {
+    tilt.disable();
+    localStorage.removeItem('mp04-tilt');
+  } else if (await tilt.enable()) localStorage.setItem('mp04-tilt', '1');
+};
+$('b-centre').onclick = () => {
+  $('b-centre').blur();
+  tilt.recentre();
+};
 
 function togglePause() {
   paused = !paused;
@@ -227,6 +249,8 @@ document.addEventListener('visibilitychange', () => {
 
 function startGame(mode) {
   audio.start();
+  // the tap that starts the game also lets an iPhone ask for the motion sensor again
+  if (document.body.classList.contains('touch') && localStorage.getItem('mp04-tilt')) tilt.enable();
   window.speechSynthesis?.getVoices();
   started = true;
   $('title').hidden = true;
@@ -272,6 +296,7 @@ function step(dt) {
         left: k('KeyA', 'ArrowLeft') || touch.left,
         right: k('KeyD', 'ArrowRight') || touch.right,
         brake: k('Space') || touch.brake,
+        steer: tilt.on ? tilt.value : 0,
       };
   const obstacles = road.obstaclesNear(s.x, s.z);
   for (const t of life.thelas) if (t.moving && Math.abs(t.x - s.x) < 6 && Math.abs(t.z - s.z) < 6) obstacles.push({ x: t.x, z: t.z, rad: 0.8 });

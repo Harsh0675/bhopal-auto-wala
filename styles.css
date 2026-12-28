@@ -74,6 +74,10 @@ kbd { background: rgba(255,255,255,.14); border-radius: 4px; padding: 0 5px; fon
 .pad button { width: 58px; height: 58px; font-size: 20px; border-radius: 14px; touch-action: none; }
 .pad button.down { background: #a16207; }
 .pad.left { left: 12px; bottom: 200px; }
+#b-centre { display: none; }
+.tilting .pad.left [data-hold] { display: none; }
+.tilting #b-centre { display: block; }
+.tilting #b-tilt { background: #a16207; }
 .pad.right { right: 10px; bottom: 10px; display: grid; grid-template-columns: repeat(3, 58px); }
 .pad.ind-pad { left: 12px; bottom: 266px; }
 .pad.ind-pad button { height: 40px; }
@@ -109,6 +113,14 @@ kbd { background: rgba(255,255,255,.14); border-radius: 4px; padding: 0 5px; fon
   .menu-open #toolbar { display: flex; }
   #toast { top: 170px; width: 90vw; }
   #discover { top: 215px; }
+}
+
+/* phones held sideways (the usual way to tilt): keep the road in view */
+@media (max-height: 500px) and (orientation: landscape) {
+  .touch #b-menu { display: block; position: fixed; right: 10px; top: 96px; font-size: 18px; }
+  .touch #toolbar { display: none; left: 30%; right: 8px; top: 140px; }
+  .touch.menu-open #toolbar { display: flex; }
+  .touch #dash { left: 50%; right: auto; transform: translateX(-50%); bottom: 10px; }
 }
 
 #signal { position: fixed; left: calc(50% + 190px); bottom: 24px; padding: 8px 14px; border-radius: 10px; background: rgba(12,16,28,.82); border: 2px solid; font: 700 16px Consolas, monospace; }

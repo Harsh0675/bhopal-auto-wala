@@ -80,7 +80,8 @@ export function createPlayer(scene, world) {
     if (v > vmax) v = lerp(v, vmax, 1 - Math.exp(-dt * 2));
     v = Math.max(v, -4);
 
-    const want = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+    const keys = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+    const want = keys || input.steer || 0; // input.steer is the analogue value from tilting
     s.steer = lerp(s.steer, want, 1 - Math.exp(-dt * (want ? 7 : 11)));
     const turn = s.steer * clamp(Math.abs(v) / 4, 0, 1) * (2.1 - clamp(Math.abs(v) / vmax, 0, 1) * 0.85) * Math.sign(v || 1);
     s.heading += turn * dt;
