@@ -46,7 +46,8 @@ export function createStudio({ scene, player, post, sky, hud, audio }) {
     input.oninput = () => (settings[key] = Number(input.value));
     inputs[key] = input;
   }
-  $('l-quality').onchange = (e) => (settings.quality = e.target.value);
+  $('l-quality').value = settings.quality;
+  $('l-quality').onchange = (e) => localStorage.setItem('mp04-quality', (settings.quality = e.target.value));
   $('l-reset').onclick = () => {
     Object.assign(settings, defaults, { quality: settings.quality });
     for (const k in inputs) inputs[k].value = settings[k];

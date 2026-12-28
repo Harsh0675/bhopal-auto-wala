@@ -130,8 +130,10 @@ export function createPost(renderer, scene, sky) {
   const tmp = new THREE.Vector3();
 
   /* settings the user can change in the lighting panel */
-  const settings = { exposure: 1, ao: 1, shafts: 0.25, dof: 0, motion: 0, grain: 0, haze: 0.15, quality: 'high' };
-  // High by default; Auto, Medium and Low are in the lighting panel
+  // Phones start on Low, which draws a frame about three times faster; computers start on High.
+  // The choice made in the lighting panel is remembered.
+  const phone = matchMedia('(pointer: coarse)').matches;
+  const settings = { exposure: 1, ao: 1, shafts: 0.25, dof: 0, motion: 0, grain: 0, haze: 0.15, quality: localStorage.getItem('mp04-quality') || (phone ? 'low' : 'high') };
   let level = 2;
   let slow = 0;
   let last = 0;
@@ -155,7 +157,7 @@ export function createPost(renderer, scene, sky) {
 
   function applyLevel() {
     setLite(level === 0);
-    const ratio = 1.5; // every level draws at the screen's own resolution, so nothing is stretched
+    const ratio = phone && level === 0 ? 1.25 : 1.5; // Low on a phone gives up a little sharpness for speed
     target.dispose();
     target.samples = [0, 2, 2][level];
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, ratio));
