@@ -98,6 +98,7 @@ kbd { background: rgba(255,255,255,.14); border-radius: 4px; padding: 0 5px; fon
   .touch .pad.left { bottom: 136px; }
   .touch .pad.ind-pad { bottom: 200px; }
   .touch #prompt { bottom: 210px; }
+  .touch #subtitle { bottom: 256px; width: max-content; } /* speech sits above the controls */
 }
 
 /* phones: stack the panels and tuck the toolbar behind a menu button */
@@ -120,6 +121,7 @@ kbd { background: rgba(255,255,255,.14); border-radius: 4px; padding: 0 5px; fon
 @media (max-height: 500px) and (orientation: landscape) {
   .touch #toolbar { left: 30%; right: 8px; top: 96px; }
   .touch #dash { left: 50%; right: auto; transform: translateX(-50%); bottom: 10px; }
+  .touch #subtitle { bottom: 76px; width: max-content; max-width: calc(100vw - 420px); }
 }
 
 #signal { position: fixed; left: calc(50% + 190px); bottom: 24px; padding: 8px 14px; border-radius: 10px; background: rgba(12,16,28,.82); border: 2px solid; font: 700 16px Consolas, monospace; }
